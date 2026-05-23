@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Compilar y Arrancar en Celular",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "C:\\Users\\Sece\\AppData\\AndroidCLI\\android.exe run --apks=app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "preLaunchTask": "Compilar Proyecto (Gradle)"
+    },
+    {
+      "name": "Instalar y Arrancar APK Existente",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "C:\\Users\\Sece\\AppData\\AndroidCLI\\android.exe run --apks=app\\build\\outputs\\apk\\debug\\app-debug.apk"
+    },
+    {
+      "name": "Verificar Dispositivos Conectados (ADB)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "adb devices"
+    },
+    {
+      "name": "Desinstalar App del Celular",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "adb uninstall com.sec.encuentrame"
+    }
+  ]
+}

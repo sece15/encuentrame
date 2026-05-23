@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar Proyecto (Gradle)",
+      "type": "shell",
+      "command": ".\\gradlew.bat",
+      "args": ["assembleDebug"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "Instalar y Arrancar App en Celular",
+      "type": "shell",
+      "command": "C:\\Users\\Sece\\AppData\\AndroidCLI\\android.exe",
+      "args": [
+        "run",
+        "--apks=app\\build\\outputs\\apk\\debug\\app-debug.apk"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "Compilar y Arrancar en Celular",
+      "dependsOn": [
+        "Compilar Proyecto (Gradle)"
+      ],
+      "type": "shell",
+      "command": "C:\\Users\\Sece\\AppData\\AndroidCLI\\android.exe",
+      "args": [
+        "run",
+        "--apks=app\\build\\outputs\\apk\\debug\\app-debug.apk"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "Desinstalar App del Celular",
+      "type": "shell",
+      "command": "adb",
+      "args": [
+        "uninstall",
+        "com.sec.encuentrame"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "Verificar Dispositivos Conectados (ADB)",
+      "type": "shell",
+      "command": "adb",
+      "args": ["devices"],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    }
+  ]
+}
